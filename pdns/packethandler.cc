@@ -1512,6 +1512,11 @@ static void fillProtoZeroMessageFromDNSPacket(pdns::ProtoZero::Message& msg, DNS
   msg.setTime(now.tv_sec, now.tv_usec);
   msg.setHeaderFlags(*getFlagsFromDNSHeader(&pkt.d));
 
+  const static string serverID = ::arg()["server-id"];
+  if (!serverID.empty()) {
+    msg.setServerIdentity(serverID);
+  }
+
   if (pkt.d.qr == 0) {
     msg.setType(pdns::ProtoZero::Message::MessageType::DNSQueryType);
   }
